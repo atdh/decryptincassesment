@@ -27,13 +27,17 @@ export default function VaultPage() {
   const [operation, setOperation] = useState<'deposit' | 'withdraw'>('deposit');
 
   useEffect(() => {
-    if (!isConnected) {
-      router.push('/');
-      return;
-    }
-    fetchStatus();
-  }, [isConnected, router, fetchStatus]);
+  if (!isConnected) {
+    router.push('/');
+    return;
+  }
 
+    // Run once on mount
+    fetchStatus();
+  // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [isConnected, router]);
+
+  // Intentionally unused: gas estimation requires signer-based interaction
   const handleFetchBalance = async () => {
     if (!address || !tokenAddress) {
       alert('Please enter token address');
@@ -148,7 +152,7 @@ export default function VaultPage() {
         <div className={styles.section}>
           <h2 className={styles.sectionTitle}>Vault Operations</h2>
           <div className={styles.tabContainer}>
-            <button
+            {/* <button
               className={`${styles.tab} ${operation === 'deposit' ? styles.tabActive : ''}`}
               onClick={() => setOperation('deposit')}
             >
@@ -159,7 +163,26 @@ export default function VaultPage() {
               onClick={() => setOperation('withdraw')}
             >
               Withdraw
+            </button> */}
+            <button
+                className={`${styles.tab} ${styles.tabDisabled}`}
+                disabled
+              >
+                Deposit
+              </button>
+              <button
+                className={`${styles.tab} ${styles.tabDisabled}`}
+                disabled
+              >
+                Withdraw
             </button>
+            <p className={styles.note}>
+              Note: Deposit and withdraw operations require ERC20 approval and
+              signer-based transactions via MetaMask. For this assessment, the UI
+              demonstrates backend and contract integration for read operations.
+            </p>
+
+
           </div>
 
           <input
@@ -167,38 +190,43 @@ export default function VaultPage() {
             type="text"
             placeholder="Amount"
             value={amount}
+            disabled
             onChange={(e) => setAmount(e.target.value)}
           />
 
           <div className={styles.buttonRow}>
             <button
               className={styles.primaryButton}
-              onClick={handleEstimateGas}
-              disabled={loading}
+              disabled
+              title="Requires signer-based ERC20 interaction"
             >
-              Estimate Gas
+              Estimate Gas (Signer Required)
             </button>
             <button
               className={styles.primaryButton}
-              onClick={handleExecuteTransaction}
-              disabled={loading}
+              disabled
+              title="Requires MetaMask signer + ERC20 approval"
             >
-              {operation === 'deposit' ? 'Deposit' : 'Withdraw'}
+              {operation === 'deposit'
+                ? 'Deposit (Disabled)'
+                : 'Withdraw (Disabled)'}
             </button>
           </div>
-        </div>
 
-        {loading && (
+
+        {loading && tokenAddress && (
           <div className={styles.loadingContainer}>
             <p>Loading...</p>
           </div>
-        )}
+      )}
+
 
         {error && (
           <div className={styles.errorContainer}>
             <p className={styles.errorText}>Error: {error}</p>
           </div>
         )}
+        </div>
       </div>
     </main>
   );

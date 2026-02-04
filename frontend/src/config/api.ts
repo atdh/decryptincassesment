@@ -12,3 +12,8 @@ export const NETWORK_CONFIG = {
   name: process.env.NEXT_PUBLIC_NETWORK_NAME || 'Local Network',
   rpcUrl: process.env.NEXT_PUBLIC_RPC_URL || 'http://localhost:8545',
 };
+
+console.log('API_BASE_URL:', API_BASE_URL);
+console.log('CONTRACT_ADDRESS:', CONTRACT_ADDRESS);
+console.log('NETWORK_CONFIG:', NETWORK_CONFIG);
+

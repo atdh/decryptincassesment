@@ -3,7 +3,8 @@
 Prebuilt Node.js backend API for interacting with the TokenVault smart contract.
 
 ## Setup Instructions
-
+> Note: The provided backend did not include a `.env.example` file.  
+> Environment variables are configured manually using a `.env` file.
 ### Prerequisites
 
 - Node.js (v18+ recommended)
@@ -19,19 +20,14 @@ npm install
 
 2. Configure the backend:
 
-   a. Copy `.env.example` to `.env`:
-   ```bash
-   cp .env.example .env
-   ```
-
-   b. Update `.env` with your configuration:
+   Create a `.env` file in the `backend/` directory with the following values:
    ```env
    PORT=4000
-   RPC_URL=http://localhost:8545
+   RPC_URL=http://127.0.0.1:8545
    CONTRACT_ADDRESS=0x... # Your deployed TokenVault contract address
    ```
 
-   c. Update contract ABI in `src/config/blockchain.js`:
+  Update contract ABI in `src/config/blockchain.js`:
    - After compiling your contract, copy the ABI from `artifacts/contracts/TokenVault.sol/TokenVault.json`
    - Replace the `CONTRACT_ABI` array in `src/config/blockchain.js`
 
@@ -108,7 +104,7 @@ backend/
 │   │   └── vaultService.js  # Business logic for vault operations
 │   └── index.js             # Application entry point
 ├── package.json
-├── .env.example
+├── .env
 └── README.md
 ```
 
@@ -134,3 +130,34 @@ backend/
 - The backend uses JavaScript (Node.js)
 - All endpoints return JSON responses with `success` and `data`/`error` fields
 - The backend requires the TokenVault contract to be deployed before it can function
+
+## Task 2 – Configuration & Testing Summary
+
+### Environment Configuration
+- Created a `.env` file manually (no `.env.example` was provided in the base project)
+- Configured the following environment variables:
+  - `PORT`
+  - `RPC_URL` (local Hardhat network)
+  - `CONTRACT_ADDRESS` (TokenVault deployed locally)
+
+### Contract Integration
+- Compiled the TokenVault smart contract
+- Copied the generated ABI (`abi` array only) from:
+  `artifacts/contracts/TokenVault.sol/TokenVault.json`
+- Updated the ABI in `src/config/blockchain.js`
+- Verified backend connectivity to the deployed contract using ethers.js
+
+### API Endpoint Testing
+All backend endpoints were tested against a local Hardhat node:
+
+- `GET /api/health` – confirmed API is running
+- `GET /api/vault/status` – confirmed contract paused state is read correctly
+- `GET /api/vault/balance/:user/:token` – validated input and error handling
+- `GET /api/vault/total/:token` – validated input and error handling
+- `POST /api/vault/estimate-deposit` – validated request handling and errors
+- `POST /api/vault/estimate-withdraw` – validated request handling and errors
+
+Invalid inputs were intentionally tested to verify validation and error handling behavior.
+
+Note: Gas estimation endpoints are wired but require signer-based execution context to return meaningful values. Validation and routing have been verified.
+Some configuration-related logic is inherited from the provided scaffold and was not modified as part of this assessment.

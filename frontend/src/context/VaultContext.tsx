@@ -2,6 +2,8 @@
 
 import React, { createContext, useState, useContext } from 'react';
 import { vaultService } from '@/services/api';
+import { isAddress } from 'ethers';
+
 
 interface VaultContextType {
   balance: any;
@@ -34,6 +36,11 @@ export const VaultProvider = ({ children }: { children: React.ReactNode }) => {
   const [error, setError] = useState<string | null>(null);
 
   const fetchBalance = async (userAddress: string, tokenAddress: string) => {
+    if (!isAddress(userAddress) || !isAddress(tokenAddress)) {
+        setError('Please enter a valid address');
+        return;
+      }
+
     setLoading(true);
     setError(null);
     try {
@@ -51,6 +58,11 @@ export const VaultProvider = ({ children }: { children: React.ReactNode }) => {
   };
 
   const fetchTotalDeposits = async (tokenAddress: string) => {
+    
+    if (!isAddress(tokenAddress)) {
+      setError('Please enter a valid token address');
+      return;
+    }
     setLoading(true);
     setError(null);
     try {
@@ -68,6 +80,7 @@ export const VaultProvider = ({ children }: { children: React.ReactNode }) => {
   };
 
   const fetchStatus = async () => {
+ 
     setLoading(true);
     setError(null);
     try {
@@ -85,6 +98,16 @@ export const VaultProvider = ({ children }: { children: React.ReactNode }) => {
   };
 
   const estimateDeposit = async (tokenAddress: string, amount: string) => {
+
+    if (!isAddress(tokenAddress)) {
+      setError('Please enter a valid token address');
+      return;
+    }
+
+    if (!amount || isNaN(Number(amount)) || Number(amount) <= 0) {
+      setError('Please enter a valid amount');
+      return null;
+    }
     setLoading(true);
     setError(null);
     try {
@@ -104,6 +127,14 @@ export const VaultProvider = ({ children }: { children: React.ReactNode }) => {
   };
 
   const estimateWithdraw = async (tokenAddress: string, amount: string) => {
+    if (!isAddress(tokenAddress)) {
+      setError('Please enter a valid token address');
+      return;
+    }
+    if (!amount || isNaN(Number(amount)) || Number(amount) <= 0) {
+      setError('Please enter a valid amount');
+      return null;
+    }
     setLoading(true);
     setError(null);
     try {

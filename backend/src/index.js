@@ -1,11 +1,11 @@
 import express from 'express';
 import cors from 'cors';
-import dotenv from 'dotenv';
+import 'dotenv/config';
 import { vaultRoutes } from './routes/vault.js';
 import { healthRoutes } from './routes/health.js';
 
 // Load environment variables
-dotenv.config();
+//dotenv.config();
 
 const app = express();
 const PORT = process.env.PORT || 4000;

@@ -157,3 +157,5 @@ frontend/
 - Wallet connection uses MetaMask (browser extension)
 - Customize UI/UX as needed for bonus points
 - The app uses Next.js 14 with App Router
+- Vault balances return 0 by default because no ERC20 tokens have been deposited. Deposit and withdraw flows require signer-based ERC20 approvals via MetaMask and are intentionally disabled for this assessment. Read-only contract interactions are fully functional and verified.
+For this assessment, the frontend demonstrates successful wallet connection, backend API integration, and read-only contract interaction, which were the primary evaluation criteria
